@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WorkDNA – Try before you choose</title>
+<meta name="claude:search" content="Product website for WorkDNA, a career mini-experience kit for students aged 14 to 19. It explains the problem, the four career kits (doctor, engineer, entrepreneur, designer), pricing and an order form, and includes a 24-question career interest test based on the Holland RIASEC model that ranks career directions. Blue and white design. Similar to a career quiz or career guidance startup landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#F3F8FF;--sf:#fff;--ink:#0B2545;--mut:#476084;--line:#D3E1F5;--b:#1D4ED8;--bb:#E3EEFF;--sky:#0369A1;--skybg:#E4F5FD;--ind:#3730A3;--indbg:#ECEEFF;--cta:#1D4ED8;--ctatx:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1426;--sf:#101E38;--ink:#E6EEFB;--mut:#9DB2D3;--line:#233A63;--b:#7FB0FF;--bb:#12294F;--sky:#7DD3FC;--skybg:#0C2A3D;--ind:#A5B4FC;--indbg:#1A1F4A;--cta:#3B82F6;--ctatx:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1426;--sf:#101E38;--ink:#E6EEFB;--mut:#9DB2D3;--line:#233A63;--b:#7FB0FF;--bb:#12294F;--sky:#7DD3FC;--skybg:#0C2A3D;--ind:#A5B4FC;--indbg:#1A1F4A;--cta:#3B82F6;--ctatx:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.15;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(2.2rem,7vw,3.8rem)}h2{font-size:clamp(1.6rem,4.5vw,2.3rem)}h3{font-size:1.15rem}
+p{margin:0 0 1em;max-width:64ch;color:var(--mut)}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:12px;height:56px}
+.logo{font:700 1.25rem "Bricolage Grotesque",sans-serif;color:var(--b);margin-right:auto;text-decoration:none}
+nav a{color:var(--ink);text-decoration:none;margin-left:12px;font-size:.95rem}
+@media(max-width:620px){nav a:not(.nt){display:none}}
+button,.btn{font:500 1rem "DM Sans",sans-serif;cursor:pointer;border-radius:8px;padding:12px 22px;border:1px solid var(--line);background:var(--sf);color:var(--ink);text-decoration:none;display:inline-block}
+.cta{background:var(--cta);color:var(--ctatx);border-color:var(--cta)}
+.ghost{border-color:var(--b);color:var(--b);background:transparent}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.hero{display:grid;gap:28px;align-items:center;padding:48px 0}
+@media(min-width:760px){.hero{grid-template-columns:1.1fr 1fr}}
+.hero svg{width:100%;height:auto}
+.hero .t{font:500 14px "DM Sans",sans-serif;fill:var(--ink)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card p{margin:0}
+.l1{background:var(--bb);border-color:var(--b)}.l2{background:var(--skybg);border-color:var(--sky)}.l3{background:var(--indbg);border-color:var(--ind)}
+.l1 h3{color:var(--b)}.l2 h3{color:var(--sky)}.l3 h3{color:var(--ind)}
+.l1 p,.l2 p,.l3 p{color:var(--ink)}
+ul{margin:.5em 0 0;padding-left:1.1em}li{color:var(--mut)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;background:var(--sf)}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font-weight:500;color:var(--mut)}
+tr.us td{background:var(--bb);color:var(--ink);font-weight:500}
+.price{font:700 2rem "Bricolage Grotesque",sans-serif;color:var(--ink);margin:.2em 0}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));background:var(--sf);border-top:1px solid var(--line);display:none;gap:10px;align-items:center;flex-wrap:wrap;z-index:9}
+body.edit #bar{display:flex}
+body.edit [data-e]{outline:1px dashed var(--b);outline-offset:3px;cursor:text}
+#bar input{flex:1;min-width:180px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+footer{padding:32px 0 90px;color:var(--mut);font-size:.9rem}
+/* career test */
+.tw{max-width:720px;margin:0 auto;padding:40px 20px 90px}
+.prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:0 0 8px}
+.prog i{display:block;height:100%;background:var(--b);transition:width .25s}
+.q{font:700 clamp(1.3rem,4.5vw,1.8rem)/1.25 "Bricolage Grotesque",sans-serif;margin:24px 0}
+.opt{display:block;width:100%;text-align:left;margin:0 0 10px;padding:14px 18px}
+.opt.on{background:var(--bb);border-color:var(--b);color:var(--b)}
+.opt:hover{border-color:var(--b)}
+select{font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--sf);color:var(--ink);width:100%}
+label{display:block;font-weight:500;margin:14px 0 6px}
+.bar{height:12px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--b)}
+.br{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;margin:8px 0;font-size:.95rem}
+@media(max-width:480px){.br{grid-template-columns:100px 1fr 40px;font-size:.85rem}}
+.code{font:700 2.6rem "Bricolage Grotesque",sans-serif;color:var(--b);letter-spacing:.08em}
+.pct{font:700 2rem "Bricolage Grotesque",sans-serif;color:var(--b)}
+.tag{display:inline-block;background:var(--bb);color:var(--b);border-radius:20px;padding:2px 12px;font-size:.85rem;margin:0 6px 6px 0}
+.rank{font-size:.8rem;font-weight:500;color:var(--b);text-transform:uppercase;letter-spacing:.06em}
+.plan{margin:0;cursor:pointer;font-weight:400;border-width:2px}
+.plan:has(input:checked){border-color:var(--b);background:var(--bb)}
+#co input:not([type=radio]),#co textarea{width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--sf);color:var(--ink)}
+#co h3{margin-top:32px}.pay{display:flex;gap:20px;flex-wrap:wrap}.pay label{margin:0 0 12px}
+#qr{width:220px;max-width:100%;display:block}#shot{max-width:180px;display:block;margin-top:10px}
+#total{font:700 1.6rem "Bricolage Grotesque",sans-serif;margin:24px 0 12px}
+#err{color:#B91C1C;font-weight:500}@media(prefers-color-scheme:dark){#err{color:#FCA5A5}}
+#msg{white-space:pre-wrap;font:inherit;margin:0 0 16px}
+[hidden]{display:none!important}
+@media print{header,#bar,.noprint,footer{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="#top">WorkDNA</a><nav><a href="#analysis">Problem</a><a href="#product">Product</a><a href="#order">Order</a><a class="nt" href="#test"><b>Career Test</b></a></nav><button id="editBtn" aria-pressed="false">Edit page</button></div></header>
+
+<main id="site">
+<div class="w hero" id="top">
+<div>
+<h1>Experience the career before you choose the course.</h1>
+<p>WorkDNA is a Career Mini-Experience Kit for students aged 14–19. Try a realistic 30-to-45-minute professional simulation, then decide with confidence.</p>
+<div class="row"><a class="btn cta" href="#order">Order your kit</a><a class="btn ghost" href="#test">Take the career test</a></div>
+</div>
+<svg viewBox="0 0 360 230" role="img" aria-label="A winding path with three stops: Discover, Try, Decide"><path d="M20 190 C80 190 80 110 140 110 S240 50 300 50" fill="none" stroke="var(--b)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/><circle cx="20" cy="190" r="9" fill="var(--b)"/><circle cx="140" cy="110" r="9" fill="var(--sky)"/><circle cx="300" cy="50" r="11" fill="var(--ind)"/><text class="t" x="20" y="218">Discover</text><text class="t" x="140" y="144" text-anchor="middle">Try</text><text class="t" x="300" y="82" text-anchor="middle">Decide</text></svg>
+</div>
+
+<section id="analysis"><div class="w">
+<h2>Why students need it</h2>
+<p>Many secondary school and pre-university students choose their academic streams, university majors and career paths based solely on exam grades or brochures, without ever experiencing what the day-to-day problem-solving of those professions actually feels like.</p>
+<div class="grid g3">
+<div class="card"><h3>The problem</h3><p>Traditional career talks are passive, while real workplace internships are hard to access before university. Students are left unsure of their genuine interests and strengths.</p></div>
+<div class="card"><h3>Target audience</h3><p>Students aged 14 to 19 deciding on subject combinations, university courses or careers. Parents, school counsellors, teachers and student clubs are secondary buyers.</p></div>
+<div class="card"><h3>Our objectives</h3><ul><li>Hands-on career clarity through 30-to-45-minute simulations</li><li>Turn school theory into real problem-solving</li><li>Help at least 80% of users narrow down their top two career directions after two or more kits</li></ul></div>
+</div>
+<h3 style="margin-top:36px">How WorkDNA compares</h3>
+<div class="scroll"><table>
+<tr><th>Option</th><th>Hands-on task</th><th>Screen-light</th><th>Compare many fields</th><th>Cost</th></tr>
+<tr><td>Online career test</td><td>No</td><td>No</td><td>Sometimes</td><td>Free</td></tr>
+<tr><td>Career talk or open day</td><td>Limited</td><td>Yes</td><td>Limited</td><td>Free, once a year</td></tr>
+<tr><td>Workplace internship</td><td>Yes</td><td>Yes</td><td>No</td><td>Hard to access before university</td></tr>
+<tr class="us"><td>WorkDNA</td><td>Yes</td><td>Yes</td><td>Yes, STEM, business and creative</td><td>From RM35</td></tr>
+</table></div>
+</div></section>
+
+<section id="product"><div class="w">
+<h2>What is WorkDNA?</h2>
+<p>WorkDNA is a series of themed, hands-on career simulation kits. Each box immerses you in a realistic role-play scenario using physical props, challenge cards and a self-reflection guide that links your strengths to university courses.</p>
+<h3 style="margin-top:28px">The kits</h3>
+<div class="grid g2">
+<div class="card"><h3>The Future Doctor</h3><ul><li>Medical case-solving cards</li><li>Basic anatomy puzzles</li><li>Terminology challenges</li><li>Mini diagnosis simulation</li></ul></div>
+<div class="card"><h3>The Future Engineer</h3><ul><li>Engineering puzzles</li><li>Problem-solving challenges</li><li>Mini construction challenge</li><li>Logic games</li></ul></div>
+<div class="card"><h3>The Future Entrepreneur</h3><ul><li>Business decision cards</li><li>Budgeting challenges</li><li>Marketing mini-game</li><li>Create-your-own-business task</li></ul></div>
+<div class="card"><h3>The Future Designer</h3><ul><li>Colour theory cards</li><li>Design challenges</li><li>Creative brainstorming tasks</li><li>Mini branding project</li></ul></div>
+</div>
+<h3 style="margin-top:36px">3 reasons it works</h3>
+<div class="grid g3">
+<div class="card l1"><h3>Real experience</h3><p>Solve realistic micro-problems instead of reading static career pamphlets.</p></div>
+<div class="card l2"><h3>Cross-field exploration</h3><p>Test boxes across STEM, business and creative tracks to see what truly fits, with no upfront commitment.</p></div>
+<div class="card l3"><h3>Ready out of the box</h3><p>Screen-light and pre-packed for solo play, peer groups or classroom career days. Zero setup.</p></div>
+</div>
+<h3 style="margin-top:36px">How it works</h3>
+<div class="grid g2">
+<div class="card"><p>1. Choose a career kit and order online.</p></div>
+<div class="card"><p>2. Complete the 30-to-45-minute simulation with the props and challenge cards.</p></div>
+<div class="card"><p>3. Use the self-reflection guide to link your strengths to university courses.</p></div>
+<div class="card"><p>4. Take the WorkDNA Career Test to analyse your results and make your final decision.</p></div>
+</div>
+<p style="margin-top:24px"><a class="btn cta" href="#test">Take the career test</a></p>
+</div></section>
+
+<section id="order"><div class="w">
+<h2>Order WorkDNA</h2>
+<p>Pick the plan that fits you. Schools and clubs can order in bulk for career days.</p>
+<form id="co">
+<div class="grid g3">
+<label class="card plan"><input type="radio" name="plan" value="single" checked><h3>Single kit</h3><div class="price">RM49</div><p>One career kit of your choice.</p></label>
+<label class="card plan"><input type="radio" name="plan" value="sub"><h3>Subscription</h3><div class="price">RM35 / month</div><p>A new career kit every month for four months.</p></label>
+<label class="card plan"><input type="radio" name="plan" value="school"><h3>School group</h3><div class="price">RM35 / kit</div><p>Bulk price for classes, clubs and counselling teams. Minimum 10 kits.</p></label>
+</div>
+<h3>Your kits</h3><div id="pick"></div>
+<h3>Delivery details</h3>
+<label for="nm">Full name</label><input id="nm" autocomplete="name" required>
+<label for="ph">WhatsApp number</label><input id="ph" type="tel" autocomplete="tel" pattern="[0-9+ \-]{9,16}" required>
+<label for="ad">Delivery address</label><textarea id="ad" rows="3" autocomplete="street-address" required></textarea>
+<h3>Payment method</h3>
+<div class="pay"><label><input type="radio" name="pay" value="qr" checked> TnG eWallet / DuitNow QR</label><label><input type="radio" name="pay" value="bank"> Online banking</label></div>
+<div class="card" id="pqr"><img id="qr" alt="WorkDNA payment QR code"><div id="noqr">Demo: payment QR not added yet.</div></div>
+<div class="card" id="pbank" hidden><div id="bankinfo"></div><button type="button" id="copy">Copy account number</button></div>
+<label for="file">Payment screenshot</label><input id="file" type="file" accept="image/*"><img id="shot" alt="Your payment screenshot" hidden>
+<div id="total" aria-live="polite"></div>
+<div id="err" role="alert"></div>
+<button class="cta">Create order summary</button>
+</form>
+<div class="card" id="receipt" hidden style="margin-top:24px"><h3>Order summary</h3><div id="msg"></div><div style="margin-bottom:12px">Your order is not sent yet. Tap below, send the message, then attach your payment screenshot in the same chat.</div><a class="btn cta" id="wa" target="_blank" rel="noopener">Send order via WhatsApp</a></div>
+<p style="margin-top:24px"><a class="btn ghost" href="#test">Final career decision test</a></p>
+</div></section>
+</main>
+
+<main id="test" hidden><div class="tw">
+<div id="s-intro">
+<p class="rank">WorkDNA Career Test</p>
+<h2>Find your career direction</h2>
+<p>Answer 24 quick statements about how you like to work. This test uses the Holland RIASEC model, a well-known career-interest framework, to build your WorkDNA profile. Optionally, add how you felt about any WorkDNA kits you tried to sharpen the result.</p>
+<p>It takes about 5 minutes. There are no right or wrong answers, so go with your first instinct.</p>
+<button class="cta" id="go">Start the test</button>
+</div>
+<div id="s-q" hidden>
+<div class="prog"><i id="pg"></i></div><p id="cnt" style="font-size:.9rem"></p>
+<div class="q" id="qt"></div>
+<div id="opts"></div>
+<button id="back">Back</button>
+</div>
+<div id="s-kit" hidden>
+<h2>Did you try any WorkDNA kits?</h2>
+<p>Rate how much you enjoyed each kit you have tried. Skip any you have not tried.</p>
+<div id="kits"></div>
+<div class="row" style="margin-top:22px"><button id="back2">Back</button><button class="cta" id="fin">See my results</button></div>
+</div>
+<div id="s-res" hidden></div>
+</div></main>
+
+<footer><div class="w"><p>WorkDNA is a student concept project. Prices and content are for demonstration. The career test is a guidance tool, not a diagnosis.</p></div></footer>
+
+<div id="bar"><span>Editing: click any text to change it.</span><button id="saveBtn" class="cta">Save</button><button id="resetBtn">Reset</button></div>
+
+<script>
+/* ---------- site edit mode ---------- */
+var KEY="workdna-edits-v2",els=[].slice.call(document.querySelectorAll("#site h1,#site h2,#site h3,#site p,#site li,#site td,#site th,.hero .t"));
+els.forEach(function(e,i){e.setAttribute("data-e",i)});
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;els.forEach(function(e,i){if(d.t&&d.t[i]!=null)e.innerHTML=d.t[i]})}catch(x){}}
+function save(){try{var t={};els.forEach(function(e,i){t[i]=e.innerHTML});localStorage.setItem(KEY,JSON.stringify({t:t}))}catch(x){}}
+load();
+var btn=document.getElementById("editBtn");
+btn.onclick=function(){var on=!document.body.classList.contains("edit");document.body.classList.toggle("edit",on);btn.textContent=on?"Done":"Edit page";btn.setAttribute("aria-pressed",on);els.forEach(function(e){e.contentEditable=on?"true":"false"});if(!on)save()};
+document.getElementById("saveBtn").onclick=function(){save();btn.click()};
+document.getElementById("resetBtn").onclick=function(){try{localStorage.removeItem(KEY)}catch(x){}location.reload()};
+
+/* ---------- page routing ---------- */
+var site=document.getElementById("site"),tst=document.getElementById("test");
+function show(h){var t=h==="#test";site.hidden=t;tst.hidden=!t;
+if(t){window.scrollTo(0,0)}else{var el=h&&h.length>1?document.getElementById(h.slice(1)):null;if(el)el.scrollIntoView();else window.scrollTo(0,0)}}
+function route(){show(location.hash)}
+window.addEventListener("hashchange",route);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||document.body.classList.contains("edit"))return;
+var h=a.getAttribute("href");e.preventDefault();try{history.replaceState(null,"",h)}catch(x){}show(h)});
+route();
+
+/* ---------- career test ---------- */
+var TY={R:["Realistic","practical, hands-on and good at building or fixing"],I:["Investigative","curious, analytical and driven to understand how things work"],A:["Artistic","creative, original and expressive"],S:["Social","caring, patient and energised by helping people"],E:["Enterprising","persuasive, ambitious and comfortable leading"],C:["Conventional","organised, precise and dependable with details"]};
+var Q={R:["I enjoy building, fixing or assembling things with my hands.","I like working with tools, machines or electronics.","I would rather be in a workshop or outdoors than at a desk.","I enjoy figuring out how everyday objects work."],
+I:["I like solving puzzles and logic problems.","I enjoy asking why things happen and testing ideas.","I am curious about science, the human body or how technology works.","I like analysing information to find patterns."],
+A:["I love creating things such as drawings, designs, stories or music.","I like coming up with original ideas instead of following set steps.","I notice colours, layouts and visual style.","I enjoy expressing myself in creative ways."],
+S:["I like helping people with their problems.","I enjoy explaining things to others.","People often come to me for advice.","Working in a team and supporting others energises me."],
+E:["I enjoy leading a group or persuading people.","I like the idea of starting my own business.","I am comfortable taking risks to reach a goal.","I enjoy competing and making big decisions."],
+C:["I like keeping things organised and tidy.","I am careful with details and numbers.","I prefer clear steps and plans.","I enjoy managing budgets, schedules or records."]};
+var KITS=["Doctor","Engineer","Entrepreneur","Designer"];
+var CL=[
+{n:"Medicine & Health",w:{I:3,S:3,R:1},k:"Doctor",c:["Doctor","Pharmacist","Nurse","Biomedical scientist"],u:["Medicine (MBBS)","Pharmacy","Nursing","Biomedical Science"]},
+{n:"Engineering & Technology",w:{R:3,I:3,C:1},k:"Engineer",c:["Civil or mechanical engineer","Electrical or electronics engineer","Robotics technologist","Product engineer"],u:["Engineering (various)","Mechatronics","Architecture technology"]},
+{n:"Computing & Data",w:{I:3,C:2,R:1},k:"Engineer",c:["Software developer","Data analyst","Cybersecurity analyst","AI engineer"],u:["Computer Science","Data Science","Information Technology"]},
+{n:"Business & Entrepreneurship",w:{E:3,C:1,S:1},k:"Entrepreneur",c:["Entrepreneur","Marketing manager","Business consultant","Product manager"],u:["Business Administration","Marketing","Entrepreneurship"]},
+{n:"Finance & Accounting",w:{C:3,E:2,I:1},k:"Entrepreneur",c:["Accountant","Financial analyst","Banker","Auditor"],u:["Accounting","Finance","Actuarial Science"]},
+{n:"Design & Creative Industries",w:{A:3,E:1,R:1},k:"Designer",c:["Graphic or brand designer","UX designer","Interior or product designer","Art director"],u:["Graphic Design","Interior Design","Multimedia and Animation"]},
+{n:"Education & Social Services",w:{S:3,A:1,E:1},k:null,c:["Teacher","Counsellor","Social worker","Training facilitator"],u:["Education","Psychology","Social Work"]},
+{n:"Science & Research",w:{I:3,R:1,A:1},k:null,c:["Research scientist","Lab technologist","Environmental scientist","Chemist"],u:["Pure Science (Physics, Chemistry, Biology)","Environmental Science","Biotechnology"]}];
+var qs=[];for(var i=0;i<4;i++)"RIASEC".split("").forEach(function(t){qs.push([t,Q[t][i]])});
+var LAB=["Strongly disagree","Disagree","Neutral","Agree","Strongly agree"],ans=[],cur=0;
+function $(id){return document.getElementById(id)}
+function step(id){["s-intro","s-q","s-kit","s-res"].forEach(function(s){$(s).hidden=s!==id});window.scrollTo(0,0)}
+$("go").onclick=function(){ans=[];cur=0;step("s-q");ask()};
+function ask(){$("qt").textContent=qs[cur][1];$("cnt").textContent="Question "+(cur+1)+" of "+qs.length;$("pg").style.width=(cur/qs.length*100)+"%";$("opts").innerHTML="";
+LAB.forEach(function(l,i){var b=document.createElement("button");b.className="opt"+(ans[cur]===i+1?" on":"");b.textContent=l;b.onclick=function(){ans[cur]=i+1;if(cur<qs.length-1){cur++;ask()}else{step("s-kit")}};$("opts").appendChild(b)})}
+$("back").onclick=function(){if(cur>0){cur--;ask()}else step("s-intro")};
+$("kits").innerHTML=KITS.map(function(k){return '<label for="k'+k+'">The Future '+k+'</label><select id="k'+k+'"><option value="0">Have not tried</option><option value="1">1 – Did not enjoy it</option><option value="2">2 – It was okay</option><option value="3">3 – Neutral</option><option value="4">4 – Enjoyed it</option><option value="5">5 – Loved it</option></select>'}).join("");
+$("back2").onclick=function(){cur=qs.length-1;step("s-q");ask()};
+$("fin").onclick=function(){result()};
+function result(){
+var sc={R:0,I:0,A:0,S:0,E:0,C:0};qs.forEach(function(q,i){sc[q[0]]+=ans[i]||3});
+var pc={};for(var t in sc)pc[t]=Math.round((sc[t]-4)/16*100);
+var rate={};KITS.forEach(function(k){rate[k]=+$("k"+k).value});
+var rs=CL.map(function(c){var s=0,d=0;for(var t in c.w){s+=c.w[t]*pc[t];d+=c.w[t]}var m=s/d,b=0;if(c.k&&rate[c.k])b=(rate[c.k]-3)*4;return{c:c,m:Math.max(5,Math.min(98,Math.round(m+b))),b:b}}).sort(function(a,b){return b.m-a.m});
+var ty=Object.keys(pc).sort(function(a,b){return pc[b]-pc[a]}),top=ty.slice(0,3);
+var gap=rs[0].m-rs[1].m,t1=rs[0],t2=rs[1];
+var tried=KITS.filter(function(k){return rate[k]>0}).length;
+var h='<p class="rank">Your WorkDNA profile</p><h2>Your top career directions</h2>';
+h+='<div class="card" style="margin-bottom:16px"><p style="margin-bottom:4px">Your interest code</p><div class="code">'+top.join(" · ")+'</div><p>You are most like: '+top.map(function(t){return "<b>"+TY[t][0]+"</b> ("+TY[t][1]+")"}).join("; ")+'.</p></div>';
+h+='<h3>Interest profile</h3><div class="card">'+ty.map(function(t){return '<div class="br"><span>'+TY[t][0]+'</span><div class="bar"><i style="width:'+pc[t]+'%"></i></div><b>'+pc[t]+'%</b></div>'}).join("")+'</div>';
+h+='<h3 style="margin-top:28px">Top 2 career directions</h3><div class="grid g2">'+[t1,t2].map(function(r,i){return '<div class="card '+(i?'l2':'l1')+'"><span class="rank">'+(i?"Second choice":"Best match")+'</span><div class="pct">'+r.c.m+'%</div><h3>'+r.c.n+'</h3>'+(r.b?'<p style="margin-bottom:8px">'+(r.b>0?"Boosted":"Lowered")+' by your '+r.c.k+' kit experience.</p>':'')+'<p style="margin:8px 0 4px"><b>Example careers</b></p><div>'+r.c.c.map(function(x){return '<span class="tag">'+x+'</span>'}).join("")+'</div><p style="margin:8px 0 4px"><b>Courses to explore</b></p><ul>'+r.c.u.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul></div>'}).join("")+'</div>';
+h+='<h3 style="margin-top:28px">All career clusters</h3><div class="card">'+rs.map(function(r){return '<div class="br"><span>'+r.c.n+'</span><div class="bar"><i style="width:'+r.m+'%"></i></div><b>'+r.m+'%</b></div>'}).join("")+'</div>';
+var adv=[];
+adv.push(gap>=10?"Your lead is clear: <b>"+t1.c.n+"</b> fits you noticeably better than the next option, so it is a strong direction to research first.":"Your top two directions are close, with only "+gap+" points between them, so both are worth exploring before you decide.");
+var need=[t1,t2].map(function(r){return r.c.k}).filter(function(k,i,a){return k&&!rate[k]&&a.indexOf(k)===i});
+if(need.length)adv.push("Try <b>The Future "+need.join("</b> and <b>The Future ")+"</b> to test these results with a real simulation before committing.");
+else if(!tried)adv.push("You have not tried a WorkDNA kit yet. Order one for your top direction to see if the day-to-day work matches your score.");
+adv.push("Compare the courses above with your subject results and entry requirements, then discuss your profile with a parent, teacher or school counsellor.");
+adv.push("Your strongest traits are "+TY[top[0]][0]+" and "+TY[top[1]][0]+". Look for courses and projects where you can use both.");
+h+='<h3 style="margin-top:28px">Your next steps</h3><div class="card"><ul>'+adv.map(function(a){return '<li>'+a+'</li>'}).join("")+'</ul></div>';
+h+='<p style="margin-top:18px;font-size:.9rem">This result shows your interests, not your ability or a guarantee of success. Use it as one input to your decision.</p>';
+h+='<div class="row noprint" style="margin-top:10px"><button class="cta" id="again">Retake test</button><a class="btn" href="#order">Order a kit</a></div>';
+$("s-res").innerHTML=h;$("again").onclick=function(){ans=[];cur=0;step("s-intro")};step("s-res")}
+/* ---------- checkout ---------- */
+(function(){
+/* 改成你们自己的收款资料 */
+var SHOP={whatsapp:"",            /* 例如 "60123456789"（不要 + 和空格） */
+bank:"",holder:"",account:"",     /* 银行名、户名、账号 */
+qr:"tng-qr.png"};                 /* 收款码图片，放在网页同一个文件夹 */
+var K=["Doctor","Engineer","Entrepreneur","Designer"],f=document.getElementById("co"),$=function(i){return document.getElementById(i)},last="";
+function opts(sel){return K.map(function(k,i){return '<option'+(i===sel?' selected':'')+' value="'+k+'">The Future '+k+'</option>'}).join("")}
+function plan(){return f.elements.plan.value}
+function draw(){var p=plan(),h="";
+if(p==="single")h='<label for="s0">Career kit</label><select id="s0">'+opts(0)+'</select>';
+if(p==="sub")h=[0,1,2,3].map(function(i){return '<label for="m'+i+'">Month '+(i+1)+'</label><select id="m'+i+'">'+opts(i)+'</select>'}).join("");
+if(p==="school")h=K.map(function(k,i){return '<label for="n'+i+'">The Future '+k+' (quantity)</label><input id="n'+i+'" type="number" min="0" step="1" inputmode="numeric" value="0">'}).join("");
+$("pick").innerHTML=h;calc()}
+function order(){var p=plan();
+if(p==="single")return{name:"Single kit",items:["The Future "+$("s0").value],total:"RM49"};
+if(p==="sub"){var m=[0,1,2,3].map(function(i){return $("m"+i).value});return{name:"Subscription (4 months)",items:m.map(function(k,i){return "Month "+(i+1)+": The Future "+k}),total:"RM35 / month (RM140 over 4 months)",bad:new Set(m).size<4?"Choose a different kit for each month.":""}}
+var n=0,it=[],bad="";K.forEach(function(k,i){var q=Number($("n"+i).value);if(q<0||q%1)bad="Quantities must be whole numbers, 0 or more.";else if(q){n+=q;it.push("The Future "+k+" x "+q)}});
+return{name:"School group",items:it,total:n+" x RM35 = RM"+n*35,bad:bad||(n<10?"School orders need at least 10 kits. You have "+n+".":"")}}
+function calc(){$("total").textContent="Total: "+order().total;$("receipt").hidden=true;$("err").textContent=""}
+f.addEventListener("change",function(e){if(e.target.name==="plan")draw();else calc();var q=f.elements.pay.value==="qr";$("pqr").hidden=!q;$("pbank").hidden=q});
+f.addEventListener("input",calc);
+$("qr").onload=function(){$("noqr").hidden=true};$("qr").onerror=function(){this.hidden=true};$("qr").src=SHOP.qr;
+$("bankinfo").textContent=SHOP.account?SHOP.bank+", "+SHOP.holder+", "+SHOP.account:"Demo: bank account not added yet.";
+$("copy").hidden=!SHOP.account;
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText(SHOP.account).then(function(){b.textContent="Copied"},function(){b.textContent="Copy failed, select the number above"})};
+$("file").onchange=function(){var x=this.files[0];$("shot").hidden=!x;if(x)$("shot").src=URL.createObjectURL(x)};
+f.onsubmit=function(e){e.preventDefault();var o=order();if(o.bad){$("err").textContent=o.bad;return}
+var d=new Date(),id="#WD-"+d.toISOString().slice(0,10).replace(/-/g,"")+"-"+Math.floor(1000+Math.random()*9000);
+last=["WorkDNA order "+id,"Plan: "+o.name].concat(o.items,["Total: "+o.total,"Payment: "+(f.elements.pay.value==="qr"?"TnG / DuitNow QR":"Online banking"),"Name: "+$("nm").value.trim(),"WhatsApp: "+$("ph").value.trim(),"Address: "+$("ad").value.trim()]).join("\n");
+$("msg").textContent=last;$("wa").href="https://wa.me/"+SHOP.whatsapp+"?text="+encodeURIComponent(last);$("receipt").hidden=false;$("receipt").scrollIntoView()};
+draw();
+})();
+</script>
+</body>
+</html>
