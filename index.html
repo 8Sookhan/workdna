@@ -143,9 +143,8 @@ label{display:block;font-weight:500;margin:14px 0 6px}
 <h2>Order WorkDNA</h2>
 <p>Pick the plan that fits you. Schools and clubs can order in bulk for career days.</p>
 <form id="co">
-<div class="grid g3">
+<div class="grid g2">
 <label class="card plan"><input type="radio" name="plan" value="single" checked><h3>Single kit</h3><div class="price">RM49</div><p>One career kit of your choice.</p></label>
-<label class="card plan"><input type="radio" name="plan" value="sub"><h3>Subscription</h3><div class="price">RM35 / month</div><p>A new career kit every month for four months.</p></label>
 <label class="card plan"><input type="radio" name="plan" value="school"><h3>School group</h3><div class="price">RM35 / kit</div><p>Bulk price for classes, clubs and counselling teams. Minimum 10 kits.</p></label>
 </div>
 <h3>Your kits</h3><div id="pick"></div>
@@ -280,12 +279,10 @@ function opts(sel){return K.map(function(k,i){return '<option'+(i===sel?' select
 function plan(){return f.elements.plan.value}
 function draw(){var p=plan(),h="";
 if(p==="single")h='<label for="s0">Career kit</label><select id="s0">'+opts(0)+'</select>';
-if(p==="sub")h=[0,1,2,3].map(function(i){return '<label for="m'+i+'">Month '+(i+1)+'</label><select id="m'+i+'">'+opts(i)+'</select>'}).join("");
 if(p==="school")h=K.map(function(k,i){return '<label for="n'+i+'">The Future '+k+' (quantity)</label><input id="n'+i+'" type="number" min="0" step="1" inputmode="numeric" value="0">'}).join("");
 $("pick").innerHTML=h;calc()}
 function order(){var p=plan();
 if(p==="single")return{name:"Single kit",items:["The Future "+$("s0").value],total:"RM49"};
-if(p==="sub"){var m=[0,1,2,3].map(function(i){return $("m"+i).value});return{name:"Subscription (4 months)",items:m.map(function(k,i){return "Month "+(i+1)+": The Future "+k}),total:"RM35 / month (RM140 over 4 months)",bad:new Set(m).size<4?"Choose a different kit for each month.":""}}
 var n=0,it=[],bad="";K.forEach(function(k,i){var q=Number($("n"+i).value);if(q<0||q%1)bad="Quantities must be whole numbers, 0 or more.";else if(q){n+=q;it.push("The Future "+k+" x "+q)}});
 return{name:"School group",items:it,total:n+" x RM35 = RM"+n*35,bad:bad||(n<10?"School orders need at least 10 kits. You have "+n+".":"")}}
 function calc(){$("total").textContent="Total: "+order().total;$("receipt").hidden=true;$("err").textContent=""}
